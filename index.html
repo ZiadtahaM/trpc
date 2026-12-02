@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>trpc</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>trpc</h1>
+<p class="desc">🧙‍♀️  Move Fast and Break Nothing. End-to-end typesafe APIs made easy. </p>
+<div class="forknote">This is a fork of <a href="https://github.com/trpc/trpc">trpc/trpc</a>, kept for reference and contributions. It is not an original project.</div>
+<article><a href="https://trpc.io/" rel="nofollow">
+  <themed-picture data-catalyst-inline="true"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://camo.githubusercontent.com/cd91c194dc6f2a98ea4e6542463e238b878187d7cf9f9c6ec5e957b5f8a715ef/68747470733a2f2f6173736574732e747270632e696f2f7777772f747270632d726561646d652d6461726b2e706e67" data-canonical-src="https://assets.trpc.io/www/trpc-readme-dark.png">
+    <img alt="tRPC" src="https://camo.githubusercontent.com/e6cac7a1b25a6e40c11da6931f57668166d071c79e5fbbacce4b03c1c6af2050/68747470733a2f2f6173736574732e747270632e696f2f7777772f747270632d726561646d652e706e67" data-canonical-src="https://assets.trpc.io/www/trpc-readme.png">
+  </picture></themed-picture>
+</a>
+<div align="center">
+  <h1>tRPC</h1>
+  <h3>Move fast and break nothing.<br>End-to-end typesafe APIs made easy.</h3>
+  <a href="https://codecov.io/gh/trpc/trpc" rel="nofollow">
+    <img alt="codecov" src="https://camo.githubusercontent.com/5d9ba0f36becd4ead67df8397f54487f73362996b9ebea3f89bd446fcf26e022/68747470733a2f2f636f6465636f762e696f2f67682f747270632f747270632f6272616e63682f6e6578742f67726170682f62616467652e7376673f746f6b656e3d4b505053393138423047" data-canonical-src="https://codecov.io/gh/trpc/trpc/branch/next/graph/badge.svg?token=KPPS918B0G" style="max-width: 100%;">
+  </a>
+  <a href="https://npmcharts.com/compare/@trpc/server?interval=30" rel="nofollow">
+    <img alt="weekly downloads" src="https://camo.githubusercontent.com/083779d532a1200693f44fa089f7a754ccc1884e62af41e1f357527934a17571/68747470733a2f2f696d672e736869656c64732e696f2f6e706d2f646d2f253430747270632f7365727665722e737667" data-canonical-src="https://img.shields.io/npm/dm/%40trpc/server.svg" style="max-width: 100%;">
+  </a>
+  <a href="https://github.com/trpc/trpc/blob/main/LICENSE">
+    <img alt="MIT License" src="https://camo.githubusercontent.com/87923654673dcdb8504c66eb800fb565d06240f1edf64e43a899a6c1d7cf85ba/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f6c6963656e73652f747270632f74727063" data-canonical-src="https://img.shields.io/github/license/trpc/trpc" style="max-width: 100%;">
+  </a>
+  <a href="https://trpc.io/discord" rel="nofollow">
+    <img alt="Discord" src="https://camo.githubusercontent.com/c7988cae1952f4b06e97613bd06c08ac47c4339909eeefa3dced19f4c8f2a5cc/68747470733a2f2f696d672e736869656c64732e696f2f646973636f72642f3836373736343531313135393039313233303f636f6c6f723d373338394438266c6162656c266c6f676f3d646973636f7264266c6f676f436f6c6f723d666666666666" data-canonical-src="https://img.shields.io/discord/867764511159091230?color=7389D8&amp;label&amp;logo=discord&amp;logoColor=ffffff" style="max-width: 100%;">
+  </a>
+  <br>
+  <a href="https://twitter.com/trpcio" rel="nofollow">
+    <img alt="Twitter" src="https://camo.githubusercontent.com/c20db4f79d37cafc5282776b30acd8242beac41e2627c51dfe3255d8f9087701/68747470733a2f2f696d672e736869656c64732e696f2f747769747465722f75726c2e7376673f6c6162656c3d25343074727063696f267374796c653d736f6369616c2675726c3d6874747073253341253246253246747769747465722e636f6d253246616c6578646f746a73" data-canonical-src="https://img.shields.io/twitter/url.svg?label=%40trpcio&amp;style=social&amp;url=https%3A%2F%2Ftwitter.com%2Falexdotjs" style="max-width: 100%;">
+  </a>
+  <br>
+  <br>
+  
+    <a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/a73c8952f90d41d56a58f47b1d1b12474c30845359216e0c08a4423e7edb697a/68747470733a2f2f6173736574732e747270632e696f2f7777772f7631302f7631302d6461726b2d6c616e6473636170652e676966"><img src="https://camo.githubusercontent.com/a73c8952f90d41d56a58f47b1d1b12474c30845359216e0c08a4423e7edb697a/68747470733a2f2f6173736574732e747270632e696f2f7777772f7631302f7631302d6461726b2d6c616e6473636170652e676966" alt="Demo" data-canonical-src="https://assets.trpc.io/www/v10/v10-dark-landscape.gif" style="max-width: 100%;"></a>
+    
+      <p align="center">
+        The client above is <strong>not</strong> importing any code from the server, only its type declarations.
+      </p>
+    
+  
+</div>
+<br>
+<h2>Intro</h2>
+<p>tRPC allows you to easily build &amp; consume fully typesafe APIs without schemas or code generation.</p>
+<h3>Features</h3>
+<ul>
+<li>✅  Well-tested and production ready.</li>
+<li>🧙‍♂️  Full static typesafety &amp; autocompletion on the client, for inputs, outputs, and errors.</li>
+<li>🐎  Snappy DX - No code generation, run-time bloat, or build pipeline.</li>
+<li>🍃  Light - tRPC has zero deps and a tiny client-side footprint.</li>
+<li>🐻  Easy to add to your existing brownfield project.</li>
+<li>🔋  Batteries included - React.js/Next.js/Express.js/Fastify adapters. <em>(But tRPC is not tied to React, and there are many <a href="https://trpc.io/docs/awesome-trpc#-extensions--community-add-ons" rel="nofollow">community adapters</a> for other libraries)</em></li>
+<li>🥃  Subscriptions support.</li>
+<li>⚡️  Request batching - requests made at the same time can be automatically combined into one</li>
+<li>👀  Quite a few examples in the <a href="./examples">./examples</a>-folder</li>
+</ul>
+<h2>Quickstart</h2>
+<p>There are a few <a href="https://trpc.io/docs/example-apps" rel="nofollow">examples</a> that you can use for playing out with tRPC or bootstrapping your new project. For example, if you want a Next.js app, you can use the full-stack Next.js example:</p>
+<p><strong>Quick start with a full-stack Next.js example:</strong></p>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> yarn</span>
+yarn create next-app --example https://github.com/trpc/trpc --example-path examples/next-prisma-starter trpc-prisma-starter
+
+<span class="pl-c"><span class="pl-c">#</span> npm</span>
+npx create-next-app --example https://github.com/trpc/trpc --example-path examples/next-prisma-starter trpc-prisma-starter
+
+<span class="pl-c"><span class="pl-c">#</span> pnpm</span>
+pnpm create next-app --example https://github.com/trpc/trpc --example-path examples/next-prisma-starter trpc-prisma-starter
+
+<span class="pl-c"><span class="pl-c">#</span> bun</span>
+bunx create-next-app --example https://github.com/trpc/trpc --example-path examples/next-prisma-starter trpc-prisma-starter
+
+<span class="pl-c"><span class="pl-c">#</span> deno</span>
+deno init --npm next-app --example https://github.com/trpc/trpc --example-path examples/next-prisma-starter trpc-prisma-starter</pre></div>
+<p><strong>👉 See full documentation on <a href="https://trpc.io/docs" rel="nofollow">tRPC.io</a>. 👈</strong></p>
+<h2>Star History</h2>
+<p><a href="https://star-history.dera.page/#trpc/trpc&amp;type=Date" rel="nofollow"><img src="https://camo.githubusercontent.com/031c74e15143a0315dd8e248e32192820ed34cfef2f8b67fc9680203dabcdd9f/68747470733a2f2f737461722d686973746f72792e646572612e706167652f7376673f7265706f733d747270632f7472706326747970653d44617465" alt="Star History Chart" width="600" data-canonical-src="https://star-history.dera.page/svg?repos=trpc/trpc&amp;type=Date" style="max-width: 100%;"></a></p>
+<h2>Core Team</h2>
+<blockquote>
+<p>Do you want to contribute? First, read the <a href="https://github.com/trpc/trpc/blob/main/CONTRIBUTING.md">Contributing Guidelines</a> before opening an issue or PR so you understand the branching strategy and local development environment. If you need any more guidance or want to ask more questions, feel free to write to us on <a href="https://trpc.io/discord" rel="nofollow">Discord</a>!</p>
+</blockquote>
+<h3>Project leads</h3>
+<blockquote>
+<p>The people who lead the API-design decisions and have the most active role in the development</p>
+</blockquote>
+<markdown-accessiblity-table><table role="table">
+  <tbody>
+    <tr>
+      <td align="center"><a href="https://twitter.com/alexdotjs" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/459267?v=4?s=100" width="100px;" alt="" style="max-width: 100%;"><br>Alex / KATT</a></td>
+      <td align="center"><a href="http://www.jumr.dev" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/51714798?v=4&amp;s=100" width="100px;" alt="" style="max-width: 100%;"><br>Julius Marminge</a></td>
+      <td align="center"><a href="https://github.com/Nick-Lucas"><img src="https://avatars.githubusercontent.com/u/8896153?v=4&amp;s=100" width="100px;" alt="" style="max-width: 100%;"><br>Nick Lucas</a></td>
+    </tr>
+  </tbody>
+</table></markdown-accessiblity-table>
+<h3>Active contributors</h3>
+<blockquote>
+<p>People who actively help out improving the codebase by making PRs and reviewing code</p>
+</blockquote>
+<markdown-accessiblity-table><table role="table">
+  <tbody>
+    <tr>
+      <td align="center"><a href="https://github.com/hmatthieu"><img src="https://github.com/hmatthieu.png?v=4&amp;s=100" width="100px;" alt="" style="max-width: 100%;"><br>Matthieu Hocquart</a></td>
+    </tr>
+  </tbody>
+</table></markdown-accessiblity-table>
+<h3>Special shout-outs</h3>
+<blockquote>
+<p>Individuals who have made exceptional contributions to tRPC through code, documentation, community building, and other valuable efforts</p>
+</blockquote>
+<markdown-accessiblity-table><table role="table">
+  <tbody>
+    <tr>
+      <td align="center"><a href="http://t3.gg" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/6751787?v=4?s=100" width="100px;" alt="" style="max-width: 100%;"><br>Theo Browne</a></td>
+      <td align="center"><a href="https://twitter.com/s4chinraja" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/58836760?v=4?s=100" width="100px;" alt="" style="max-width: 100%;"><br>Sachin Raja</a></td>
+    </tr>
+  </tbody>
+</table></markdown-accessiblity-table>
+<h2>Sponsors</h2>
+<p>If you enjoy working with tRPC and want to support us, consider giving a token appreciation by <a href="https://trpc.io/sponsor" rel="nofollow">GitHub Sponsors</a>!</p>
+
+
+
+<p align="center">
+  <a href="https://trpc.io/sponsor#sponsors" rel="nofollow"><img src="https://camo.githubusercontent.com/9fc9ca438aaf972ad239448dab049ac224b7819ad7931d80b8e11866fe7df4d3/68747470733a2f2f747270632e696f2f6f672f5f2f73706f6e736f722d636c6f75642e706e67" width="600" alt="tRPC's sponsors, each drawn bigger the more they've given" data-canonical-src="https://trpc.io/og/_/sponsor-cloud.png" style="max-width: 100%;"></a>
+</p>
+<h3>Silver partners</h3>
+<markdown-accessiblity-table><table role="table">
+  <tbody><tr>
+   <td align="center"><a href="https://www.coderabbit.ai/?utm_source=github&amp;utm_medium=referral&amp;ref=trpc&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/132028505?v=4&amp;s=300" width="150" alt="CodeRabbit" style="max-width: 100%;"><br>CodeRabbit</a></td>
+   <td align="center"><a href="https://greptile.com/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/140149887?v=4&amp;s=300" width="150" alt="Greptile" style="max-width: 100%;"><br>Greptile</a></td>
+   <td align="center"><a href="https://serpapi.com/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://github.com/serpapi.png?s=300" width="150" alt="SerpApi" style="max-width: 100%;"><br>SerpApi</a></td>
+  </tr>
+</tbody></table></markdown-accessiblity-table>
+<h3>Backers</h3>
+<markdown-accessiblity-table><table role="table">
+  <tbody><tr>
+   <td align="center"><a href="https://unkey.com/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/138932600?v=4&amp;s=200" width="100" alt="Unkey" style="max-width: 100%;"><br>Unkey</a></td>
+   <td align="center"><a href="https://github.com/hidrb"><img src="https://avatars.githubusercontent.com/u/77294655?v=4&amp;s=200" width="100" alt="Dr. B" style="max-width: 100%;"><br>Dr. B</a></td>
+   <td align="center"><a href="https://github.com/ryanmagoon"><img src="https://avatars.githubusercontent.com/u/5327290?v=4&amp;s=200" width="100" alt="Ryan Magoon" style="max-width: 100%;"><br>Ryan Magoon</a></td>
+   <td align="center"><a href="https://proxidize.com/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/70805857?v=4&amp;s=200" width="100" alt="Proxidize" style="max-width: 100%;"><br>Proxidize</a></td>
+   <td align="center"><a href="https://liminity.se/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/179804668?v=4&amp;s=200" width="100" alt="Liminity AB" style="max-width: 100%;"><br>Liminity AB</a></td>
+   <td align="center"><a href="https://bestkru.com/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/159320286?v=4&amp;s=200" width="100" alt="BestKru" style="max-width: 100%;"><br>BestKru</a></td>
+  </tr>
+  <tr>
+   <td align="center"><a href="https://maxgreenwald.me/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/2615374?u=4c1402dd1e4e8ff7514f2e300adfe9b75ae76e85&amp;v=4&amp;s=200" width="100" alt="Max Greenwald" style="max-width: 100%;"><br>Max Greenwald</a></td>
+   <td align="center"><a href="https://github.com/dmaykov"><img src="https://avatars.githubusercontent.com/u/6147048?u=8ae662ac99e91917062164de0d9404002b99cf2e&amp;v=4&amp;s=200" width="100" alt="Dmitry Maykov" style="max-width: 100%;"><br>Dmitry Maykov</a></td>
+   <td align="center"><a href="https://chrisbradley.dev/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/11767079?u=e64f67faffd350af19aa896ff89a0708829e9a2a&amp;v=4&amp;s=200" width="100" alt="Chris Bradley" style="max-width: 100%;"><br>Chris Bradley</a></td>
+   <td align="center"><a href="https://www.fanvue.com/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/72873652?v=4&amp;s=200" width="100" alt="fanvue" style="max-width: 100%;"><br>fanvue</a></td>
+   <td align="center"><a href="https://aerius.se/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/107723282?u=2639caa14ce293a0b6202c5766a40bb99ac9697e&amp;v=4&amp;s=200" width="100" alt="Aerius Ventilation AB" style="max-width: 100%;"><br>Aerius Ventilation AB</a></td>
+   <td align="center"><a href="https://automatio.ai/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/1984909?u=b7bf5bc40ed49df3c22f69d2da7b8d78709c49ed&amp;v=4&amp;s=200" width="100" alt="Stefan Smiljkovic" style="max-width: 100%;"><br>Stefan Smiljkovic</a></td>
+  </tr>
+  <tr>
+   <td align="center"><a href="https://iamkhan.io/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/6490268?u=59a369dc23fca0ed9943e5f020ff27ca968704d9&amp;v=4&amp;s=200" width="100" alt="Kalle" style="max-width: 100%;"><br>Kalle</a></td>
+   <td align="center"><a href="https://drizzle.team/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/108468352?v=4&amp;s=200" width="100" alt="Drizzle Team" style="max-width: 100%;"><br>Drizzle Team</a></td>
+   <td align="center"><a href="https://www.spencermckenney.com/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/15722950?u=e9b60ab93918fb2352b6357571cd67b9004d91e6&amp;v=4&amp;s=200" width="100" alt="Spencer McKenney" style="max-width: 100%;"><br>Spencer McKenney</a></td>
+   <td align="center"><a href="https://github.com/infodusha"><img src="https://avatars.githubusercontent.com/u/5677047?u=d503fccc70c9a66524639691b62853994335af0b&amp;v=4&amp;s=200" width="100" alt="Andrei Karushev" style="max-width: 100%;"><br>Andrei Karushev</a></td>
+   <td align="center"><a href="https://www.venue.ink/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://camo.githubusercontent.com/dd79983549e24e9b3f8e481ae640d5e9c22fa67873358f497ba9dbbdde7daccd/68747470733a2f2f696d616765732e6f70656e636f6c6c6563746976652e636f6d2f76656e75652d696e6b2f343964626165362f6c6f676f2e706e673f6865696768743d323030" width="100" alt="Venue.ink" data-canonical-src="https://images.opencollective.com/venue-ink/49dbae6/logo.png?height=200" style="max-width: 100%;"><br>Venue.ink</a></td>
+   <td align="center"><a href="https://usevault.app/?ref=trpc&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=trpc" rel="nofollow"><img src="https://avatars.githubusercontent.com/u/203708130?v=4&amp;s=200" width="100" alt="Vault" style="max-width: 100%;"><br>Vault</a></td>
+  </tr>
+</tbody></table></markdown-accessiblity-table>
+
+
+
+<h2>All contributors ✨</h2>
+<a href="https://github.com/trpc/trpc/graphs/contributors">
+  <p align="center">
+    <img width="720" src="https://camo.githubusercontent.com/e9c14b5c27b4be2ad6070a991918062171c361c57686c2da683bff10e6836faf/68747470733a2f2f636f6e747269622e726f636b732f696d6167653f7265706f3d747270632f74727063" alt="A table of avatars from the project's contributors" data-canonical-src="https://contrib.rocks/image?repo=trpc/trpc" style="max-width: 100%;">
+  </p>
+</a>
+<hr>
+<a href="https://vercel.com/?utm_source=trpc&amp;utm_campaign=oss" rel="nofollow">
+  <p align="center">
+    <img src="./www/public/img/powered-by-vercel.svg" alt="Powered by Vercel" title="Powered by Vercel" style="max-width: 100%;">
+  </p>
+</a></article>
+<footer><a href="https://github.com/ZiadtahaM/trpc">View on GitHub</a></footer>
+</main></body></html>
